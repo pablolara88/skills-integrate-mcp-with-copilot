@@ -13,6 +13,34 @@
     </header>
 
     <main>
+      <section id="advisor-auth">
+        <h3>Advisor Access</h3>
+        <form id="login-form">
+          <div class="form-group">
+            <label for="advisor-username">Username:</label>
+            <input
+              id="advisor-username"
+              name="username"
+              autocomplete="username"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="advisor-password">Password:</label>
+            <input
+              id="advisor-password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              required
+            />
+          </div>
+          <button type="submit">Sign in</button>
+        </form>
+        <button id="logout-button" class="hidden" type="button">Sign out</button>
+        <p id="auth-message" aria-live="polite">Sign in as an advisor to manage activity registrations.</p>
+      </section>
+
       <section id="activities-container">
         <h3>Available Activities</h3>
         <div id="activities-list">
@@ -21,7 +49,7 @@
         </div>
       </section>
 
-      <section id="signup-container">
+      <section id="signup-container" class="hidden">
         <h3>Sign Up for an Activity</h3>
         <form id="signup-form">
           <div class="form-group">

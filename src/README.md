@@ -5,32 +5,45 @@ A super simple FastAPI application that allows students to view and sign up for 
 ## Features
 
 - View all available extracurricular activities
-- Sign up for activities
+- Advisor sign-in and activity-scoped registration management
 
 ## Getting Started
 
-1. Install the dependencies:
+1. Configure advisor accounts with the `ADVISORS_JSON` environment variable. Each account lists the activities it can manage:
 
    ```
-   pip install fastapi uvicorn
+   export ADVISORS_JSON='{"advisor1":{"password":"use-a-strong-secret","activities":["Chess Club","Art Club"]}}'
    ```
 
-2. Run the application:
+   Keep advisor passwords in your environment or deployment secret manager; do not commit them.
+
+2. Install the dependencies:
 
    ```
-   python app.py
+   pip install -r requirements.txt
    ```
 
-3. Open your browser and go to:
+3. Run the application:
+
+   ```
+   uvicorn app:app --app-dir src --reload
+   ```
+
+4. Open your browser and go to:
    - API documentation: http://localhost:8000/docs
    - Alternative documentation: http://localhost:8000/redoc
 
 ## API Endpoints
 
-| Method | Endpoint                                                          | Description                                                         |
-| ------ | ----------------------------------------------------------------- | ------------------------------------------------------------------- |
-| GET    | `/activities`                                                     | Get all activities with their details and current participant count |
-| POST   | `/activities/{activity_name}/signup?email=student@mergington.edu` | Sign up for an activity                                             |
+| Method | Endpoint                                                          | Description |
+| ------ | ----------------------------------------------------------------- | ----------- |
+| POST   | `/auth/login`                                                     | Exchange configured advisor credentials for a bearer token |
+| POST   | `/auth/logout`                                                    | Revoke the current advisor token |
+| GET    | `/activities`                                                     | Public list of activities and participants |
+| POST   | `/activities/{activity_name}/signup?email=student@mergington.edu` | Sign up a student (advisor bearer token required) |
+| DELETE | `/activities/{activity_name}/unregister?email=student@mergington.edu` | Unregister a student (advisor bearer token required) |
+
+Advisor tokens expire after 30 minutes and are invalidated when the server restarts. Advisors can only manage activities assigned to them in `ADVISORS_JSON`; browsing activities and participants remains public.
 
 ## Data Model
 
